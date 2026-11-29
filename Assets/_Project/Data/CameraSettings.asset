@@ -12,11 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 500b6d2e9a260964d9376ad8e7a89a16, type: 3}
   m_Name: CameraSettings
   m_EditorClassIdentifier: Game.Data::Game.Data.CameraSettings
-  distance: 12
+  distance: 8
   fieldOfView: 50
-  inclination: 50
+  inclination: 48
   horizontalSensitivity: 2
   smoothing: 0.18
   minimumDistance: 1
+  shoulderOffset: 0.7
   invertHorizontal: 0
   invertVertical: 0

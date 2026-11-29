@@ -15,6 +15,7 @@ namespace Game.Gameplay
         private CharacterController characterController;
         private Vector3 currentVelocity;
         private Vector2 moveInput;
+        private float verticalVelocity;
 
         public Vector3 CurrentVelocity => currentVelocity;
 
@@ -82,11 +83,13 @@ namespace Game.Gameplay
                 transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, settings.RotationSpeed * Time.deltaTime);
             }
 
-            float gravity = Physics.gravity.y * Time.deltaTime;
-            if (characterController.isGrounded)
-                gravity = -0.1f;
+            if (characterController.isGrounded && verticalVelocity < 0f)
+                verticalVelocity = -2f;
+            else
+                verticalVelocity += Physics.gravity.y * Time.deltaTime;
             currentVelocity = nextHorizontal;
-            characterController.Move(new Vector3(nextHorizontal.x, gravity, nextHorizontal.z) * Time.deltaTime);
+            Vector3 frameMovement = new Vector3(nextHorizontal.x, verticalVelocity, nextHorizontal.z) * Time.deltaTime;
+            characterController.Move(frameMovement);
         }
     }
 }

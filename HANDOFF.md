@@ -27,6 +27,14 @@
 - Edit Mode тесты: 13 из 13 прошли.
 - Play Mode тесты движения: 2 из 2 прошли.
 - Создан скриншот Assets/_Project/Screenshots/stage4_movement.png.
+- Камера адаптирована ближе к экшн-композиции: 8 м дистанции, 42° наклон, 0.7 м shoulder offset.
+- Наклон скорректирован до 48° для лучшей видимости персонажа.
+- Базовая скорость изменена с 6 до 12 м/с; ускорение 80 м/с², торможение 100 м/с².
+- Добавлен CinemachineCameraOffset на SandboxCamera.
+- Добавлен CinemachineHardLookAt и сохранена композиция shoulder offset.
+- Исправлена гравитация PlayerMotor и синхронизация начального yaw.
+- Добавлен скриншот Assets/_Project/Screenshots/stage4_zzz_style_camera.png.
+- Добавлен скриншот Assets/_Project/Screenshots/stage4_camera_48deg_fixed.png.
 
 ## 4. В процессе
 - Ожидание подтверждения этапа 4 перед началом этапа 5.

@@ -5,9 +5,9 @@ namespace Game.Data
     [CreateAssetMenu(fileName = "MovementSettings", menuName = "Game/Movement Settings")]
     public sealed class MovementSettings : ScriptableObject
     {
-        [SerializeField, Min(0f)] private float baseSpeed = 6f;
-        [SerializeField, Min(0f)] private float acceleration = 40f;
-        [SerializeField, Min(0f)] private float braking = 50f;
+        [SerializeField, Min(0f)] private float baseSpeed = 12f;
+        [SerializeField, Min(0f)] private float acceleration = 80f;
+        [SerializeField, Min(0f)] private float braking = 100f;
         [SerializeField, Min(0f)] private float rotationSpeed = 720f;
 
         public float BaseSpeed => baseSpeed;

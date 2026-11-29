@@ -13,6 +13,8 @@ namespace Game.Gameplay
         private CinemachineCamera virtualCamera;
         private CinemachineOrbitalFollow orbitalFollow;
         private CinemachineDeoccluder deoccluder;
+        private CinemachineCameraOffset cameraOffset;
+        private CinemachineHardLookAt hardLookAt;
         private float desiredYaw;
         private float currentYaw;
 
@@ -33,7 +35,17 @@ namespace Game.Gameplay
             if (deoccluder == null)
                 deoccluder = gameObject.AddComponent<CinemachineDeoccluder>();
 
+            cameraOffset = GetComponent<CinemachineCameraOffset>();
+            if (cameraOffset == null)
+                cameraOffset = gameObject.AddComponent<CinemachineCameraOffset>();
+            hardLookAt = GetComponent<CinemachineHardLookAt>();
+            if (hardLookAt == null)
+                hardLookAt = gameObject.AddComponent<CinemachineHardLookAt>();
+
             virtualCamera.Follow = followTarget;
+            virtualCamera.LookAt = followTarget;
+            desiredYaw = orbitalFollow.HorizontalAxis.Value;
+            currentYaw = desiredYaw;
             ApplyConfiguration();
         }
 
@@ -45,7 +57,7 @@ namespace Game.Gameplay
 
         private void Update()
         {
-            if (settings == null)
+            if (settings == null || orbitalFollow == null)
                 return;
 
             if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
@@ -74,6 +86,9 @@ namespace Game.Gameplay
             virtualCamera.Lens.FieldOfView = configuration.FieldOfView;
             orbitalFollow.Radius = configuration.Distance;
             orbitalFollow.VerticalAxis.Value = configuration.Inclination;
+            orbitalFollow.TargetOffset = new Vector3(0f, 0.1f, 0f);
+            cameraOffset.Offset = new Vector3(configuration.ShoulderOffset, 0f, 0f);
+            cameraOffset.PreserveComposition = true;
             var obstacleAvoidance = deoccluder.AvoidObstacles;
             obstacleAvoidance.Enabled = true;
             deoccluder.AvoidObstacles = obstacleAvoidance;

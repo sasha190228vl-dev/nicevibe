@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4975a7cd6725c7b47883575f87131fda, type: 3}
   m_Name: MovementSettings
   m_EditorClassIdentifier: Game.Data::Game.Data.MovementSettings
-  baseSpeed: 6
-  acceleration: 40
-  braking: 50
+  baseSpeed: 12
+  acceleration: 80
+  braking: 100
   rotationSpeed: 720
