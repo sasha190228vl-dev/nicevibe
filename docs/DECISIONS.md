@@ -1,6 +1,14 @@
 # Решения проекта
 
 ## Этап 0 — Аудит
+- Фактическая версия Unity: 6000.6.11f1.
+- MCP: отвечает; открыта и загружена Sandbox_Arena.
+- Render pipeline: URP 17.6.0.
+- Ввод: com.unity.inputsystem 1.20.1 установлен; activeInputHandler: 1.
+- Asset Serialization: Force Text подтверждён значением m_SerializationMode: 2.
+- Version Control: Visible Meta Files подтверждён в VersionControlSettings.asset.
+- Аудит показал фактическое состояние до изменений: Edit Mode — 18 тестов из 18 прошли; консоль без ошибок и предупреждений.
+- Рабочее дерево уже содержит незакоммиченные изменения этапов 3-5; этап 6 отсутствует.
 - Unity Editor: используется фактически установленная версия 6000.6.11f1.
 - Render pipeline: URP 17.6.0 и URI-ссылка конфигурации pipeline присутствуют в настройках проекта.
 - Ввод: установлен пакет com.unity.inputsystem 1.20.1; Active Input Handling установлен на 1 («новый Input System»), изменение не выполнялось.

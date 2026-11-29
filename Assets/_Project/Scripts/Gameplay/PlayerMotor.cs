@@ -6,22 +6,40 @@ using Game.Data;
 namespace Game.Gameplay
 {
     [RequireComponent(typeof(CharacterController))]
-    public sealed class PlayerMotor : MonoBehaviour
+    public sealed class PlayerMotor : MonoBehaviour, IInvulnerabilityProvider
     {
         [SerializeField] private PlayerInput playerInput;
         [SerializeField] private AgentStats agentStats;
+        [SerializeField] private DodgeSettings dodgeSettings;
         [SerializeField] private Transform cameraTransform;
 
         private CharacterController characterController;
         private Vector3 currentVelocity;
         private Vector2 moveInput;
         private float verticalVelocity;
+        private DodgeState dodgeState;
+        private ActionController actionController;
+        private InterruptibleTestAction testAction;
+        private EventBus eventBus;
 
         public Vector3 CurrentVelocity => currentVelocity;
+        public bool IsInvulnerable => dodgeState != null && dodgeState.IsInvulnerable;
+        public float DodgeCooldownRemaining => dodgeState != null ? dodgeState.CooldownRemaining : 0f;
+        public string CurrentActionId => actionController != null && actionController.CurrentAction != null
+            ? actionController.CurrentAction.Id
+            : "none";
+        public EventBus EventBus => eventBus;
 
         private void Awake()
         {
             characterController = GetComponent<CharacterController>();
+            actionController = new ActionController();
+            eventBus = new EventBus();
+            if (dodgeSettings != null)
+            {
+                DodgeConfiguration configuration = dodgeSettings.Configuration;
+                dodgeState = new DodgeState(configuration.Distance, configuration.Duration, configuration.Cooldown);
+            }
             if (cameraTransform == null && Camera.main != null)
                 cameraTransform = Camera.main.transform;
         }
@@ -42,6 +60,8 @@ namespace Game.Gameplay
         {
             if (context.action.name == "Move")
                 moveInput = context.ReadValue<Vector2>();
+            else if (context.action.name == "Dodge" && context.performed)
+                TryStartDodge();
         }
 
         public void SetMoveInput(Vector2 input)
@@ -49,8 +69,60 @@ namespace Game.Gameplay
             moveInput = input;
         }
 
+        public bool TryStartDodge()
+        {
+            if (dodgeState == null || !dodgeState.CanStart)
+                return false;
+
+            Vector3 direction;
+            if (moveInput.sqrMagnitude > 0f && cameraTransform != null)
+            {
+                Vector3 forward = Vector3.ProjectOnPlane(cameraTransform.forward, Vector3.up).normalized;
+                Vector3 right = Vector3.ProjectOnPlane(cameraTransform.right, Vector3.up).normalized;
+                direction = (forward * moveInput.y + right * moveInput.x).normalized;
+            }
+            else
+            {
+                direction = -Vector3.ProjectOnPlane(transform.forward, Vector3.up).normalized;
+            }
+
+            dodgeState.SetDirection(direction.x, direction.z);
+            if (!actionController.TryStart(dodgeState))
+                return false;
+
+            eventBus.Publish(new DodgeStartedEvent(dodgeState.Distance));
+            return true;
+        }
+
+        public bool StartInterruptibleTestAction()
+        {
+            if (testAction == null)
+                testAction = new InterruptibleTestAction();
+            return actionController.TryStart(testAction);
+        }
+
+        public bool IsTestActionActive => testAction != null && testAction.IsActive;
+
         private void Update()
         {
+            if (dodgeState != null && dodgeState.IsDodging)
+            {
+                DodgeStep step = dodgeState.Advance(Time.deltaTime);
+                Vector3 displacement = new Vector3(dodgeState.DirectionX, 0f, dodgeState.DirectionZ) * step.Distance;
+                characterController.Move(displacement);
+                currentVelocity = Time.deltaTime > 0f ? displacement / Time.deltaTime : Vector3.zero;
+
+                if (step.Completed)
+                {
+                    actionController.Complete(dodgeState);
+                    eventBus.Publish(new DodgeEndedEvent(dodgeState.Distance));
+                }
+                return;
+            }
+
+            if (dodgeState != null)
+                dodgeState.Advance(Time.deltaTime);
+
             Vector3 desiredDirection = Vector3.zero;
             if (cameraTransform != null)
             {

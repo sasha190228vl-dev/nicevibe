@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Game.Data::Game.Data.CameraSettings
   distance: 8
   fieldOfView: 50
-  inclination: 48
+  inclination: 40
   horizontalSensitivity: 2
-  smoothing: 0.18
+  smoothing: 0.08
   minimumDistance: 1
   shoulderOffset: 0.7
   invertHorizontal: 0

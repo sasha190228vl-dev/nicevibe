@@ -8,9 +8,9 @@ namespace Game.Data
     {
         [SerializeField, Min(3f)] private float distance = 8f;
         [SerializeField, Range(20f, 90f)] private float fieldOfView = 50f;
-        [SerializeField, Range(20f, 80f)] private float inclination = 48f;
+        [SerializeField, Range(20f, 80f)] private float inclination = 40f;
         [SerializeField, Min(0.01f)] private float horizontalSensitivity = 2f;
-        [SerializeField, Range(0f, 1f)] private float smoothing = 0.18f;
+        [SerializeField, Range(0f, 1f)] private float smoothing = 0.08f;
         [SerializeField, Min(0.5f)] private float minimumDistance = 1f;
         [SerializeField, Range(0f, 2f)] private float shoulderOffset = 0.7f;
         [SerializeField] private bool invertHorizontal;
