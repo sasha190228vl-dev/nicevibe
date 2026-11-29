@@ -17,3 +17,5 @@
 - Game.Gameplay: ThirdPersonCameraController на Cinemachine и Input System.
 - Game.Presentation: сборка для последующих UI-компонентов.
 - Game.Tests.EditMode и Game.Tests.PlayMode: тесты этапа 3.
+
+Этап 4 связывает PlayerMotor с CharacterController и PlayerInput. Чистый расчёт ускорения и процента скорости находится в Game.Core; данные скорости находятся в Game.Data.
